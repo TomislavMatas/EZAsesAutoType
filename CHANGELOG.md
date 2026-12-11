@@ -13,13 +13,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Use `Selenium.Support` version "4.51.0".
 * Use `Selenium.WebDriver` version "4.51.0".
 
-## 2026/10/10:TomislavMatas: v4.155.0.0
-* Use `chromedriver.exe` version "155.0.8059.39".
-* Use `msedgedriver.exe` version "155.0.4283.45".
-* Use `Selenium.Support` version "4.51.0".
-* Use `Selenium.WebDriver` version "4.51.0".
-
-
 ## [v4.152.1]
 * Use `chromedriver.exe` version "152.0.7977.82".
 * Use `msedgedriver.exe` version "152.0.4191.100".
@@ -51,7 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v4.150.0]
 * Use `chromedriver.exe` version "150.0.7871.129".
 * Use `msedgedriver.exe` version "150.0.4078.65".
-* Use `geckodriver.exe`  version "0.37.0".
 
 ## [v4.149.0]
 * Use `msedgedriver.exe` version "149.0.4022.52".
