@@ -141,34 +141,6 @@ Most noticeable: "EZAsesAutoType-UserManual.md"
 ## "src" subfolder
 Contains all source code to build "EZAsesAutoType.exe".
 
-# Revision History
-## 2025/06/03:TomislavMatas: Version "1.137.0"
-* Update "chromedriver.exe" to version "137.0.7151.68".
-* Update "msedgedriver.exe" to version "137.0.3296.62".
-
-## 2024/11/19:TomislavMatas: Version "1.131.0"
-* Update "EZSeleniumLib" to version "4.25.1".
-* Update "chromedriver.exe" to version "131.0.6778.69".
-* Update "msedgedriver.exe" to version "131.0.2903.51".
-* Update "log4net" to version "3.0.3".
-* Update main dialog screenshot for this "README.md"
-  file to "Screenshot-MainDialog-v1.131.0.png".
-
-## 2024/08/06:TomislavMatas: Version "1.127.1"
-* Merged content of "EZAsesAutoType-UserManual.md" into this "README.md"
-  to have a single point of reference.
-  
-## 2024/08/05:TomislavMatas: Version "1.127.1"
-* Update screenshot of main dialog within this "README.md" file.
-
-## 2024/07/08:TomislavMatas: Version "1.126.4"
-* Update screenshot of main dialog within this "README.md" file.
-
-## 2024/05/27:TomislavMatas: Version "1.126.0"  
-* Update screenshot of main dialog.  
-  
-## 2024/04/10:TomislavMatas: Version "1.123.3"
-* Add "Overview" section to this "README.md" file.
-
-## 2024/04/04:TomislavMatas: Version "1.0.0"
-* Initial version.
+## 2026/12/11:TomislavMatas: [v4.156.0]
+* Consolidated all changes to ->< [CHANGELOG.md](CHANGELOG.md) >.
+  Keep track only of changes to project here.
