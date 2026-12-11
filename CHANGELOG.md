@@ -4,8 +4,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [v4.156.0]
-* Use "chromedriver.exe" version "159.0.8154.59".
-* Use "msedgedriver.exe" version "156.0.4314.140".
+* Use `chromedriver.exe@159.0.8154.59`.
+* Use `msedgedriver.exe@156.0.4314.140`.
+* Use `log4net@3.6.0`.
+* Use `Microsoft.Windows.SDK.BuildTools@10.0.28000.3231`.
+* Use `System.Text.Json@11.0.1`.
+* Use `Selenium.Support@4.55.0`.
+* Use `Selenium.WebDriver@4.55.0`.
+* Use `System.Management@11.0.1`.
 
 ## [v4.155.0]
 * Use `chromedriver.exe` version "155.0.8059.39".
