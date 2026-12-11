@@ -21,7 +21,7 @@ setlocal
 
 set "PROJECT_ROOT=%~dp0.."
 set "SIGNTOOL_EXE=C:\Program Files (x86)\Windows Kits\10\App Certification Kit\signtool.exe"
-set "EXE_FILE=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net8.0-windows10.0.26100.0\EZAsesAutoType.exe"
+set "EXE_FILE=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net10.0-windows10.0.26100.0\EZAsesAutoType.exe"
 set "PFX_FILE=%PROJECT_ROOT%\cert\MatasConsultingSelfSigned.pfx"
 set "MSI_PATH=%PROJECT_ROOT%\src\EZAsesAutoTypeSetup\bin\Release"
 set /P "PFX_FILE_PASSWORD=pfx file password : "

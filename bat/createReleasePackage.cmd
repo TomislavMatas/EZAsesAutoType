@@ -31,7 +31,7 @@ if "%VersionLabel%" == "" (
 
 set "PROJECT_ROOT=%~dp0.."
 set "SIGNAGE_BAT=%PROJECT_ROOT%\bat\signReleaseBinaries.cmd"
-set "PORTABLE_BIN_PATH=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net8.0-windows10.0.26100.0"
+set "PORTABLE_BIN_PATH=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net10.0-windows10.0.26100.0"
 set "SETUP_MSI_BIN_FILE=%PROJECT_ROOT%\src\EZAsesAutoTypeSetup\bin\Release\EZAsesAutoType-Setup.msi"
 set "BIN_RELEASE_PATH=%PROJECT_ROOT%\bin\release"
 
