@@ -225,7 +225,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:EZ ASES AutoType"
         "ProductCode" = "8:{60AF07FC-9CD7-4CCF-A879-000A75569D24}"
-        "PackageCode" = "8:{45FBEC69-11F2-43CE-9BA0-1768EB70BF76}"
+        "PackageCode" = "8:{8ABA74E7-2D34-4D0A-A5A7-37BFAC135E9B}"
         "UpgradeCode" = "8:{8A6849D5-37DA-4A40-A26E-88046820FAA1}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"

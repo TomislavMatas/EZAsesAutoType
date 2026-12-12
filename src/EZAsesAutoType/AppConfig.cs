@@ -5,6 +5,8 @@
 // Project specific configuration settings. 
 //
 // Revision History:
+// 2026/12/12:TomislavMatas: [v4.156.0]
+// * Add application setting "EZAsesAutoType.Worker.CheckSsoPageIsLoaded".
 // 2026/02/20:TomislavMatas: v4.40.1452
 // * Increase "ASES.Timeout.SSO" default value from 5 to 10 seconds.
 // 2026/02/17:TomislavMatas: v4.40.1450
@@ -335,6 +337,39 @@ namespace EZAsesAutoType
         {
             string prev = this.GetSsoAccountXPath();
             this.SsoAccountXPath = value;
+            return prev;
+        }
+
+        private const string CheckSsoPageIsLoadedKeyName = "EZAsesAutoType.Worker.CheckSsoPageIsLoaded";
+        private const bool m_CheckSsoPageIsLoadedDefault = false;
+        private bool m_CheckSsoPageIsLoadedInitialized = false;
+        private bool m_CheckSsoPageIsLoaded;
+        private bool CheckSsoPageIsLoaded
+        {
+            get
+            {
+                if (!m_CheckSsoPageIsLoadedInitialized)
+                {
+                    m_CheckSsoPageIsLoaded = ConfigApi.GetAppSettingBool(CheckSsoPageIsLoadedKeyName, m_CheckSsoPageIsLoadedDefault);
+                    m_CheckSsoPageIsLoadedInitialized = true;
+                }
+                return m_CheckSsoPageIsLoaded;
+            }
+            set
+            {
+                m_CheckSsoPageIsLoaded = value;
+                m_CheckSsoPageIsLoadedInitialized = true;
+            }
+        }
+
+        public bool GetCheckSsoPageIsLoaded()
+        {
+            return this.CheckSsoPageIsLoaded;
+        }
+        public bool SetCheckSsoPageIsLoaded(bool value)
+        {
+            bool prev = this.GetCheckSsoPageIsLoaded();
+            this.CheckSsoPageIsLoaded = value;
             return prev;
         }
 
