@@ -2,6 +2,8 @@
 // File: "Worker.AppConfig.cs"
 //
 // Revision History: 
+// 2026/12/12:TomislavMatas: [v4.156.0]
+// * Add `GetCheckSsoPageIsLoaded`.
 // 2026/02/17:TomislavMatas: v4.40.1450
 // Add "GetSsoAccountXPath" and "GetSsoSubmitXPath".
 // * Add `GetTimeoutSso` to read value of "ASES.Timeout.SSO".
@@ -70,6 +72,11 @@ namespace EZAsesAutoType
         private string GetSsoAccountXPath()
         {
             return this.WorkerConfig.GetAppConfig().GetSsoAccountXPath();
+        }
+
+        private bool GetCheckSsoPageIsLoaded()
+        {
+            return this.WorkerConfig.GetAppConfig().GetCheckSsoPageIsLoaded();
         }
 
         private string GetSsoSubmitXPath()

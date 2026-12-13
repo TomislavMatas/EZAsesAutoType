@@ -2,6 +2,9 @@
 // File: "Worker.Navigation.cs"
 //
 // Revision History:
+/// 2026/12/12:TomislavMatas: [v4.156.0]
+// * Enhancement in `ASESDoSingleSignOn`:
+//   Respect config setting "EZAsesAutoType.Worker.CheckSsoPageIsLoaded".
 // 2026/02/20:TomislavMatas: v4.40.1452
 // * Fix waiting for main page to appear in `ASESDoSingleSignOn`.
 // * Move invocation of `ASESSwitchToIFrame` into `ASESDoSingleSignOn`.
@@ -271,19 +274,28 @@ namespace EZAsesAutoType
                 LogTrace(Const.LogStart);
                 ArgumentNullException.ThrowIfNull(browser, nameof(browser));
 
+                // Since ASES v18, there is no explicit SSO login
+                // page displayed anymore, skip respective navigation.
+                // Check if respective main page has been loaded instead.
+                bool checkSsoPageIsLoaded = this.GetCheckSsoPageIsLoaded();
+                if (!checkSsoPageIsLoaded)
+                    if (this.ASESSwitchToIFrame(browser, iFrameXPath, 1))
+                        if (this.ASESMainPageIsLoaded(browser, 1))
+                            return true;
+
                 int secondsElapsed = 0;
                 while (secondsElapsed < timeoutInSeconds)
                 {
                     try
                     {
-                        Log.Info("Check SSO page");
+                        Log.Info("Check SSO page" + Const.LogInProgress);
                         if (this.ASESSsoPageIsLoaded(browser, 1))
                             break;
 
                         if (this.CancelRequested())
                             throw new Exception(nameof(ASESDoSingleSignOn) + Const.LogCanceled);
 
-                        Log.Info("Check main page");
+                        Log.Info("Check main page" + Const.LogInProgress);
                         if (this.ASESSwitchToIFrame(browser, iFrameXPath, 1))
                             if (this.ASESMainPageIsLoaded(browser, 1))
                                 return true;
@@ -297,7 +309,7 @@ namespace EZAsesAutoType
                         Log.Debug(ex);
                     }
 
-                    Log.Info("Wait for SSO to complete");
+                    Log.Info("Wait for SSO to complete" + Const.LogInProgress);
                     SleepThreaded(1);
                     secondsElapsed++;
                     if (secondsElapsed >= timeoutInSeconds)
@@ -308,7 +320,7 @@ namespace EZAsesAutoType
 
                 }
 
-                Log.Info("Type SSO account value");
+                Log.Info("Type SSO account value" + Const.LogInProgress);
                 string xPath = this.GetSsoAccountXPath();
                 IWebElement? element = browser.FindElementByXpath(xPath, timeoutInSeconds);
                 if (element == null)
@@ -322,7 +334,7 @@ namespace EZAsesAutoType
                 if (this.CancelRequested())
                     throw new Exception(nameof(ASESDoSingleSignOn) + Const.LogCanceled);
 
-                Log.Info("Click submit button");
+                Log.Info("Click submit button" + Const.LogInProgress);
                 xPath = this.GetSsoSubmitXPath();
                 element = browser.FindElementByXpath(xPath, timeoutInSeconds);
                 if (element == null)
@@ -342,7 +354,7 @@ namespace EZAsesAutoType
                 {
                     try
                     {
-                        Log.Info("Check main page");
+                        Log.Info("Check main page" + Const.LogInProgress);
                         if (this.ASESSwitchToIFrame(browser, iFrameXPath, 1))
                             if (this.ASESMainPageIsLoaded(browser, 1))
                                 return true;
@@ -356,6 +368,7 @@ namespace EZAsesAutoType
                         Log.Debug(ex);
                     }
 
+                    Log.Info("Wait for SSO to complete" + Const.LogInProgress);
                     SleepThreaded(1);
                     secondsElapsed++;
                     if (secondsElapsed >= timeoutInSeconds)
@@ -943,6 +956,7 @@ namespace EZAsesAutoType
                     if (this.CancelRequested())
                         throw new Exception(nameof(DoDailyPunch) + Const.LogCanceled);
 
+                    Log.Info("Wait for SSO" + Const.LogInProgress);
                     int ssoTimeout = this.GetTimeoutSso(); 
                     if(!ASESDoSingleSignOn(browser, iFrameXPath, ssoTimeout))
                         throw new Exception(nameof(this.ASESDoSingleSignOn) + Const.LogFail);

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.5.11716.220 stable
+VisualStudioVersion = 18.5.11716.220
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EZAsesAutoType", "EZAsesAutoType\EZAsesAutoType.csproj", "{555FB130-6454-4EB6-A0A2-14386A5FABD8}"
 EndProject
@@ -33,7 +33,6 @@ EndProject
 Project("{C7167F0D-BC9F-4E6E-AFE1-012C56B48DB5}") = "EZAsesAutoTypeMSIX", "EZAsesAutoTypeMSIX\EZAsesAutoTypeMSIX.wapproj", "{6A045F68-D740-47F4-80BC-B8B55DCC1AA9}"
 	ProjectSection(ProjectDependencies) = postProject
 		{5176F545-A366-4924-AAA1-DF4AAC1D66CB} = {5176F545-A366-4924-AAA1-DF4AAC1D66CB}
-		{775406F6-4540-4C79-A7A0-E2FAB961C6AE} = {775406F6-4540-4C79-A7A0-E2FAB961C6AE}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EZSeleniumLib", "EZSeleniumLib\EZSeleniumLib.csproj", "{5176F545-A366-4924-AAA1-DF4AAC1D66CB}"

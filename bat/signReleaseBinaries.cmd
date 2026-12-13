@@ -3,6 +3,7 @@
 :: -- 
 :: -- For details see:
 :: -- -->< https://learn.microsoft.com/de-de/windows/msix/package/create-certificate-package-signing >
+:: -- Arguments: %1 = pfx file password (optional, prompted if missing).
 :: -- 
 :: -- Revision History
 :: -- 2024/11/22:TomislavMatas: webdriver/131 Version "1.131.1"
@@ -21,10 +22,11 @@ setlocal
 
 set "PROJECT_ROOT=%~dp0.."
 set "SIGNTOOL_EXE=C:\Program Files (x86)\Windows Kits\10\App Certification Kit\signtool.exe"
-set "EXE_FILE=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net8.0-windows10.0.26100.0\EZAsesAutoType.exe"
+set "EXE_FILE=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net10.0-windows10.0.26100.0\EZAsesAutoType.exe"
 set "PFX_FILE=%PROJECT_ROOT%\cert\MatasConsultingSelfSigned.pfx"
 set "MSI_PATH=%PROJECT_ROOT%\src\EZAsesAutoTypeSetup\bin\Release"
-set /P "PFX_FILE_PASSWORD=pfx file password : "
+set "PFX_FILE_PASSWORD=%~1"
+if "%PFX_FILE_PASSWORD%" == "" set /P "PFX_FILE_PASSWORD=pfx file password : "
 
 if not exist "%SIGNTOOL_EXE%" (
   echo "%SIGNTOOL_EXE%" DOES NOT EXIST

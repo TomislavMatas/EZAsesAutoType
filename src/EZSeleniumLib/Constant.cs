@@ -5,6 +5,9 @@
 // Constants with "public" relevance.
 //
 // Revision History:
+// 2026/12/11:TomislavMatas: [v4.156.0.0]
+// * Use "chromedriver.exe" version "159.0.8154.59".
+// * Use "msedgedriver.exe" version "156.0.4314.140".
 // 2026/10/10:TomislavMatas: v4.155.0.0
 // * Use `EZSeleniumLib` version "4.155.0.0".
 // * Use `chromedriver.exe` version "155.0.8059.39".
@@ -121,7 +124,7 @@ namespace EZSeleniumLib
         /// <summary>
         /// WebDriver executable version used during build.
         /// </summary>
-        public const string WebDriverChromeVersion = "155.0.8059.39";
+        public const string WebDriverChromeVersion = "159.0.8154.59";
         
         #endregion
 
@@ -140,7 +143,7 @@ namespace EZSeleniumLib
         /// <summary>
         /// WebDriver executable version used during build.
         /// </summary>
-        public const string WebDriverEdgeVersion = "155.0.4283.45";
+        public const string WebDriverEdgeVersion = "156.0.4314.140";
 
         #endregion
 

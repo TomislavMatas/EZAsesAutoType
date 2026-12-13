@@ -58,10 +58,10 @@
             "ComponentsUrl" = "8:"
                 "Items"
                 {
-                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.8"
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:Microsoft.NetCore.CoreRuntime.10.0.x64"
                     {
-                    "Name" = "8:Microsoft .NET Framework 4.8 (x86 und x64)"
-                    "ProductCode" = "8:.NETFramework,Version=v4.8"
+                    "Name" = "8:.NET Runtime 10.0.16 (x64)"
+                    "ProductCode" = "8:Microsoft.NetCore.CoreRuntime.10.0.x64"
                     }
                 }
             }
@@ -90,10 +90,10 @@
             "ComponentsUrl" = "8:"
                 "Items"
                 {
-                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.8"
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:Microsoft.NetCore.CoreRuntime.10.0.x64"
                     {
-                    "Name" = "8:Microsoft .NET Framework 4.8 (x86 und x64)"
-                    "ProductCode" = "8:.NETFramework,Version=v4.8"
+                    "Name" = "8:.NET Runtime 10.0.16 (x64)"
+                    "ProductCode" = "8:Microsoft.NetCore.CoreRuntime.10.0.x64"
                     }
                 }
             }
@@ -224,15 +224,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:EZ ASES AutoType"
-        "ProductCode" = "8:{4605EC70-65CA-4FAA-9B07-E29D7D6FB9F8}"
-        "PackageCode" = "8:{8250DAD3-2565-4ECC-9036-E84814D1EEDB}"
+        "ProductCode" = "8:{60AF07FC-9CD7-4CCF-A879-000A75569D24}"
+        "PackageCode" = "8:{8ABA74E7-2D34-4D0A-A5A7-37BFAC135E9B}"
         "UpgradeCode" = "8:{8A6849D5-37DA-4A40-A26E-88046820FAA1}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:TRUE"
-        "ProductVersion" = "8:4.155.0"
+        "ProductVersion" = "8:4.156.0"
         "Manufacturer" = "8:matas consulting"
         "ARPHELPTELEPHONE" = "8:+49 151 50989124"
         "ARPHELPLINK" = "8:http://consulting.matas.de"
@@ -770,7 +770,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_73304BD938A44DA791D967940BAB88C6"
             {
-            "SourcePath" = "8:..\\EZAsesAutoType\\obj\\Release\\net8.0-windows10.0.26100.0\\apphost.exe"
+            "SourcePath" = "8:..\\EZAsesAutoType\\obj\\Release\\net10.0-windows10.0.26100.0\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_1104C379D14F46E8977131739157E861"

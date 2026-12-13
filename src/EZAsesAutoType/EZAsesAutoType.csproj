@@ -9,7 +9,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <Platforms>AnyCPU;ARM;ARM64;x86;x64</Platforms>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
@@ -20,9 +20,9 @@
     <!-- package props -->
     <NeutralLanguage>en-US</NeutralLanguage>
     <Title>EZ ASES AutoType</Title>
-    <Version>4.155.0.0</Version>
-    <FileVersion>4.155.0.0</FileVersion>
-    <AssemblyVersion>4.155.0.0</AssemblyVersion>
+    <Version>4.156.0.0</Version>
+    <FileVersion>4.156.0.0</FileVersion>
+    <AssemblyVersion>4.156.0.0</AssemblyVersion>
     <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Authors>Tomislav Matas</Authors>
@@ -39,12 +39,16 @@ to automate the daily chore of utilizing the virtual punch card system
     <ApplicationIcon>Resources\EZAsesAutoType.ico</ApplicationIcon>
     <Product>EZ ASES AutoType</Product>
     <PackageReleaseNotes>
-      v4.155.0.0 (2026/10/10):
-      * Use `EZSeleniumLib` version "4.155.0.0".
-      * Use `chromedriver.exe` version "155.0.8059.39".
-      * Use `msedgedriver.exe` version "155.0.4283.45".
-      * Use `Selenium.Support` version "4.51.0".
-      * Use `Selenium.WebDriver` version "4.51.0".
+v4.156.0.0 (2026/12/13):
+* Use `chromedriver.exe@159.0.8154.59`.
+* Use `msedgedriver.exe@156.0.4314.140`.
+* Use `log4net@3.6.0`.
+* Use `Microsoft.Windows.SDK.BuildTools@10.0.28000.3231`.
+* Use `Selenium.Support@4.55.0`.
+* Use `Selenium.WebDriver@4.55.0`.
+* Use `System.Management@11.0.1`.
+* Use `System.Text.Json@11.0.1`.
+* Remove check for ASES SSO Page, because it is not displayed anymore since ASES v18.
     </PackageReleaseNotes>
   </PropertyGroup>
 
@@ -53,7 +57,7 @@ to automate the daily chore of utilizing the virtual punch card system
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="log4net" Version="3.5.0" />
+    <PackageReference Include="log4net" Version="3.6.0" />
   </ItemGroup>
 
   <ItemGroup>
