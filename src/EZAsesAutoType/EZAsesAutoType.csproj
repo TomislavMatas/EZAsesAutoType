@@ -39,7 +39,7 @@ to automate the daily chore of utilizing the virtual punch card system
     <ApplicationIcon>Resources\EZAsesAutoType.ico</ApplicationIcon>
     <Product>EZ ASES AutoType</Product>
     <PackageReleaseNotes>
-v4.156.0.0 (2026/12/11):
+v4.156.0.0 (2026/12/13):
 * Use "chromedriver.exe" version "159.0.8154.59".
 * Use "msedgedriver.exe" version "156.0.4314.140".
     </PackageReleaseNotes>
