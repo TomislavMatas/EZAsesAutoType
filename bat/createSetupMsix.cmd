@@ -1,11 +1,12 @@
 :: -- 
-:: -- File: "createAppPackages.cmd"
+:: -- File: "createSetupMsix.cmd"
 :: -- 
 :: -- Builds the signed setup package "EZAsesAutoType-Setup.msix" with
 :: -- the project "EZAsesAutoTypeMSIX.wapproj". 
 :: -- Output: "src\EZAsesAutoTypeMSIX\bin\Release\EZAsesAutoType-Setup.msix"
 :: -- 
 :: -- Arguments: %1 = Configuration (optional, default "Release").
+:: --            %2 = pfx file password (optional, prompted if missing).
 :: -- 
 :: -- Revision History
 :: -- 2026/12/13:TomislavMatas: Version "4.156.0"
@@ -16,6 +17,7 @@
 setlocal
 
 set "CONFIGURATION=%1"
+set "PFX_FILE_PASSWORD=%~2"
 if "%CONFIGURATION%" == "" set "CONFIGURATION=Release"
 
 set "PROJECT_ROOT=%~dp0.."
@@ -23,7 +25,7 @@ set "VSWHERE_EXE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.e
 set "WAP_DIR=%PROJECT_ROOT%\src\EZAsesAutoTypeMSIX"
 set "WAP_PROJECT=%WAP_DIR%\EZAsesAutoTypeMSIX.wapproj"
 set "CSPROJ=%PROJECT_ROOT%\src\EZAsesAutoType\EZAsesAutoType.csproj"
-set "PFX_FILE=%WAP_DIR%\MatasConsultingSelfSigned.pfx"
+set "PFX_FILE=%PROJECT_ROOT%\cert\MatasConsultingSelfSigned.pfx"
 set "MSIX_FILE=%WAP_DIR%\bin\%CONFIGURATION%\EZAsesAutoType-Setup.msix"
 
 if not exist "%VSWHERE_EXE%" (
@@ -49,7 +51,7 @@ if not exist "%PFX_FILE%" (
   goto failure
 )
 
-set /P "PFX_FILE_PASSWORD=pfx file password : "
+if "%PFX_FILE_PASSWORD%" == "" set /P "PFX_FILE_PASSWORD=pfx file password : "
 if "%PFX_FILE_PASSWORD%" == "" (
   echo NO PASSWORD ENTERED
   goto failure

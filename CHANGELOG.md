@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Use `System.Management@11.0.1`.
 * Remove check for ASES SSO Page, because it is not displayed 
   anymore since ASES v18.
+* Establish MSIX build and streamline build and release 
+  process using batch files in "bat" directory.
 
 ## [v4.155.0]
 * Use `chromedriver.exe` version "155.0.8059.39".

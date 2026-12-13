@@ -1,10 +1,16 @@
 :: -- 
-:: -- File: "createReleasePackage.cmd"
+:: -- File: "release.cmd"
 :: -- 
 :: -- Arguments: %1 = VersionLabel (optional). If no value has been 
 :: --            supplied, user will be prompted to enter a value.
 :: -- 
 :: -- Revision History
+:: -- 2026/12/13:TomislavMatas: Version "4.156.0"
+:: -- * Always perform build with current source before creating packages.
+:: -- * Renamed this file from "createReleasePackage.cmd" to "release.cmd".
+:: -- * Set "VersionLabelDefault=4.156.0"
+:: -- * Set "PORTABLE_BIN_PATH=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net10.0-windows10.0.26100.0".
+:: -- * Copy "EZAsesAutoType-Setup.msix" to "%RELEASE_DIR%" also
 :: -- 2024/11/22:TomislavMatas: webdriver/131 Version "1.131.1"
 :: -- * Change path from "net8.0-windows" to "net8.0-windows10.0.26100.0".
 :: -- 2024/09/26:TomislavMatas: webdriver/129 Version "1.129.0"
@@ -16,9 +22,9 @@
 
 @echo off
 setlocal
-set "VersionLabelDefault=4.151.0"
+set "VersionLabelDefault=4.156.0"
   
-:: cast batch file input arguments to variables with meaningfull name.
+:: cast batch file input arguments to variables with reasonable name.
 set "VersionLabel=%1"
 if "%VersionLabel%" == "" (
 	echo VersionLabel: ^(hit enter for default %VersionLabelDefault%^) :
@@ -30,10 +36,13 @@ if "%VersionLabel%" == "" (
 )
 
 set "PROJECT_ROOT=%~dp0.."
+set "CREATE_MSI_BAT=%PROJECT_ROOT%\bat\createSetupMsi.cmd"
+set "CREATE_MSIX_BAT=%PROJECT_ROOT%\bat\createSetupMsix.cmd"
 set "SIGNAGE_BAT=%PROJECT_ROOT%\bat\signReleaseBinaries.cmd"
 set "PORTABLE_BIN_PATH=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net10.0-windows10.0.26100.0"
-set "SETUP_MSI_BIN_FILE=%PROJECT_ROOT%\src\EZAsesAutoTypeSetup\bin\Release\EZAsesAutoType-Setup.msi"
-set "BIN_RELEASE_PATH=%PROJECT_ROOT%\bin\release"
+set "SETUP_MSI_FILE=%PROJECT_ROOT%\src\EZAsesAutoTypeSetup\bin\Release\EZAsesAutoType-Setup.msi"
+set "SETUP_MSIX_FILE=%PROJECT_ROOT%\src\EZAsesAutoTypeMSIX\bin\Release\EZAsesAutoType-Setup.msix"
+set "RELEASE_DIR=%PROJECT_ROOT%\bin\release"
 
 if not exist "%SIGNAGE_BAT%" (
   echo "%SIGNAGE_BAT%" DOES NOT EXIST
@@ -45,14 +54,14 @@ if not exist "%PORTABLE_BIN_PATH%" (
   goto failure
 )
 
-if not exist "%SETUP_MSI_BIN_FILE%" (
-  echo "%SETUP_MSI_BIN_FILE%" DOES NOT EXIST
+if not exist "%SETUP_MSI_FILE%" (
+  echo "%SETUP_MSI_FILE%" DOES NOT EXIST
   goto failure
 )
 
-mkdir "%BIN_RELEASE_PATH%" 1>nul 2>nul
-if not exist "%BIN_RELEASE_PATH%" (
-  echo "%BIN_RELEASE_PATH%" DOES NOT EXIST
+mkdir "%RELEASE_DIR%" 1>nul 2>nul
+if not exist "%RELEASE_DIR%" (
+  echo "%RELEASE_DIR%" DOES NOT EXIST
   goto failure
 )
 
@@ -63,7 +72,7 @@ if not exist "%BIN_RELEASE_PATH%" (
 :: -- The portable package is basically a zip file containing the build output.
 :: -- Create the zip file in a dedicated release directory.
 echo create portable package zip file ...
-set "ZIP_FILE=%BIN_RELEASE_PATH%\EZAsesAutoType-Portable-%VersionLabel%.zip"
+set "ZIP_FILE=%RELEASE_DIR%\EZAsesAutoType-Portable-%VersionLabel%.zip"
 set "ZIP_CMD=powershell.exe -command"
 set "ZIP_ARG=Compress-Archive -CompressionLevel Optimal "
 set "ZIP_ARG=%ZIP_ARG% -DestinationPath \"%ZIP_FILE%\" "
@@ -78,15 +87,35 @@ set "ZIP_ARG=%ZIP_ARG% -Force "
 @echo OK
 @echo off
 
+echo create setup msi file ...
+@call "%CREATE_MSI_BAT%"
+
 :: -- The Setup msi file should have been created during build 
 :: -- _without_ any version label in it's file name.
 :: -- Place a copy _with_ version label into dedicated release directory.
-echo create setup msi file ...
-set "MSI_FILE=%BIN_RELEASE_PATH%\EZAsesAutoType-Setup-%VersionLabel%.msi"
+echo copy setup msi file ...
+set "MSI_FILE=%RELEASE_DIR%\EZAsesAutoType-Setup-%VersionLabel%.msi"
 @echo on
-copy "%SETUP_MSI_BIN_FILE%" "%MSI_FILE%"
+copy "%SETUP_MSI_FILE%" "%MSI_FILE%"
 @if ERRORLEVEL 1 @(
   @echo creation of setup msi file "%MSI_FILE%" FAILED  
+  @goto failure
+)
+@echo OK
+@echo off
+
+echo create setup msix file ...
+@call "%CREATE_MSIX_BAT%"
+
+:: -- The Setup msix file should have been created during build
+:: -- _without_ any version label in it's file name.
+:: -- Place a copy _with_ version label into dedicated release directory.
+echo copy setup msi file ...
+set "MSIX_FILE=%RELEASE_DIR%\EZAsesAutoType-Setup-%VersionLabel%.msix"
+@echo on
+copy "%SETUP_MSIX_FILE%" "%MSIX_FILE%"
+@if ERRORLEVEL 1 @(
+  @echo creation of setup msi file "%MSIX_FILE%" FAILED
   @goto failure
 )
 @echo OK
