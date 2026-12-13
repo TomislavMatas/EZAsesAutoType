@@ -3,9 +3,13 @@
 :: -- 
 :: -- Arguments: %1 = VersionLabel (optional). If no value has been 
 :: --            supplied, user will be prompted to enter a value.
+:: --            %2 = pfx file password (optional). If no value has been 
+:: --            supplied, user will be prompted to enter a value.
 :: -- 
 :: -- Revision History
 :: -- 2026/12/13:TomislavMatas: Version "4.156.0"
+:: -- * Add optional argument %2 "pfx file password" and pass it on to 
+:: --   "signReleaseBinaries.cmd", "createSetupMsi.cmd" and "createSetupMsix.cmd".
 :: -- * Always perform build with current source before creating packages.
 :: -- * Renamed this file from "createReleasePackage.cmd" to "release.cmd".
 :: -- * Set "VersionLabelDefault=4.156.0"
@@ -33,6 +37,13 @@ if "%VersionLabel%" == "" (
 
 if "%VersionLabel%" == "" (
 	set "VersionLabel=%VersionLabelDefault%"
+)
+
+set "PFX_FILE_PASSWORD=%~2"
+if "%PFX_FILE_PASSWORD%" == "" set /P "PFX_FILE_PASSWORD=pfx file password : "
+if "%PFX_FILE_PASSWORD%" == "" (
+  echo NO PASSWORD ENTERED
+  goto failure
 )
 
 set "PROJECT_ROOT=%~dp0.."
@@ -66,7 +77,7 @@ if not exist "%RELEASE_DIR%" (
 )
 
 :: -- make sure that the binaries have been signed
-@call "%SIGNAGE_BAT%"
+@call "%SIGNAGE_BAT%" "%PFX_FILE_PASSWORD%"
 @echo off
 
 :: -- The portable package is basically a zip file containing the build output.
@@ -88,7 +99,7 @@ set "ZIP_ARG=%ZIP_ARG% -Force "
 @echo off
 
 echo create setup msi file ...
-@call "%CREATE_MSI_BAT%"
+@call "%CREATE_MSI_BAT%" Release "%PFX_FILE_PASSWORD%"
 
 :: -- The Setup msi file should have been created during build 
 :: -- _without_ any version label in it's file name.
@@ -105,7 +116,7 @@ copy "%SETUP_MSI_FILE%" "%MSI_FILE%"
 @echo off
 
 echo create setup msix file ...
-@call "%CREATE_MSIX_BAT%"
+@call "%CREATE_MSIX_BAT%" Release "%PFX_FILE_PASSWORD%"
 
 :: -- The Setup msix file should have been created during build
 :: -- _without_ any version label in it's file name.
