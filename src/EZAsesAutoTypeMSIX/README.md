@@ -43,6 +43,9 @@ with the same value for, e.G.:
 
 # Revision History
 
+## 2026/12/13:TomislavMatas: [v4.156.0]
+* Use "..\..\cert\MatasConsultingSelfSigned.pfx"
+
 ## 2026/10/01:TomislavMatas: v4.151.0
 * Use `System.Text.Json` version "10.0.12".
 
