@@ -8,9 +8,10 @@
 :: -- 
 :: -- Revision History
 :: -- 2026/12/13:TomislavMatas: Version "4.156.0"
-:: -- * Add optional argument %2 "pfx file password" and pass it on to 
+:: -- * Always compile app exe from current source before creating packages.
+:: -- * Add optional argument %2 "pfx file password" and pass it on to
 :: --   "signReleaseBinaries.cmd", "createSetupMsi.cmd" and "createSetupMsix.cmd".
-:: -- * Always perform build with current source before creating packages.
+:: -- * Always perform build MSI and MSIX from current source before creating packages.
 :: -- * Renamed this file from "createReleasePackage.cmd" to "release.cmd".
 :: -- * Set "VersionLabelDefault=4.156.0"
 :: -- * Set "PORTABLE_BIN_PATH=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net10.0-windows10.0.26100.0".
@@ -47,6 +48,7 @@ if "%PFX_FILE_PASSWORD%" == "" (
 )
 
 set "PROJECT_ROOT=%~dp0.."
+set "BUILD_EXE_BAT=%PROJECT_ROOT%\bat\buildExe.cmd"
 set "CREATE_MSI_BAT=%PROJECT_ROOT%\bat\createSetupMsi.cmd"
 set "CREATE_MSIX_BAT=%PROJECT_ROOT%\bat\createSetupMsix.cmd"
 set "SIGNAGE_BAT=%PROJECT_ROOT%\bat\signReleaseBinaries.cmd"
@@ -54,6 +56,11 @@ set "PORTABLE_BIN_PATH=%PROJECT_ROOT%\src\EZAsesAutoType\bin\Release\net10.0-win
 set "SETUP_MSI_FILE=%PROJECT_ROOT%\src\EZAsesAutoTypeSetup\bin\Release\EZAsesAutoType-Setup.msi"
 set "SETUP_MSIX_FILE=%PROJECT_ROOT%\src\EZAsesAutoTypeMSIX\bin\Release\EZAsesAutoType-Setup.msix"
 set "RELEASE_DIR=%PROJECT_ROOT%\bin\release"
+
+if not exist "%BUILD_EXE_BAT%" (
+  echo "%BUILD_EXE_BAT%" DOES NOT EXIST
+  goto failure
+)
 
 if not exist "%SIGNAGE_BAT%" (
   echo "%SIGNAGE_BAT%" DOES NOT EXIST
@@ -75,6 +82,10 @@ if not exist "%RELEASE_DIR%" (
   echo "%RELEASE_DIR%" DOES NOT EXIST
   goto failure
 )
+
+:: -- Always compile app exe from current source before creating packages.
+@call "%BUILD_EXE_BAT%" Release
+@echo off
 
 :: -- make sure that the binaries have been signed
 @call "%SIGNAGE_BAT%" "%PFX_FILE_PASSWORD%"
