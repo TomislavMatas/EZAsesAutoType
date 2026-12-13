@@ -8,10 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Use `msedgedriver.exe@156.0.4314.140`.
 * Use `log4net@3.6.0`.
 * Use `Microsoft.Windows.SDK.BuildTools@10.0.28000.3231`.
-* Use `System.Text.Json@11.0.1`.
 * Use `Selenium.Support@4.55.0`.
 * Use `Selenium.WebDriver@4.55.0`.
 * Use `System.Management@11.0.1`.
+* Use `System.Text.Json@11.0.1`.
 * Remove check for ASES SSO Page, because it is not displayed 
   anymore since ASES v18.
 * Establish MSIX build and streamline build and release 
