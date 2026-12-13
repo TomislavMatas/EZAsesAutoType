@@ -2,6 +2,15 @@
 The project is used to build the MSIX deployment and publishing package.
 For details visit -->< https://learn.microsoft.com/de-de/windows/msix/desktop/vs-package-overview >
 
+## Output
+Analog to the legacy setup "EZAsesAutoTypeSetup" (`bin\Release\EZAsesAutoType-Setup.msi`)
+the build creates a single, non-bundled, signed package (platform x64):
+`bin\Release\EZAsesAutoType-Setup.msix`.
+The target "CopySetupMsix" copies the generated
+"EZAsesAutoTypeMSIX_&lt;version&gt;_x64.msix" to that fixed file name.
+Build with `AppxBundle=Never` and `UapAppxPackageBuildMode=SideloadOnly`
+(or "Create App Packages" in Visual Studio).
+
 # Troubleshooting
 
 ## Build-Failure "MSB3270: There was a mismatch ..." 
